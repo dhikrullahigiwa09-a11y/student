@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="container">
+
+    <!-- FORM -->
+    <div id="formBox">
+        <h3>Student Scores</h3>
+
+        <select id="subject" onchange="updateTable()">
+            <option value="">Select Subject</option>
+            <option>English</option>
+            <option>Mathematics</option>
+            <option>Biology</option>
+            <option>Chemistry</option>
+            <option>Physics</option>
+        </select>
+
+        <input type="number" id="test1" placeholder="Test 1" oninput="updateTable()">
+        <input type="number" id="test2" placeholder="Test 2" oninput="updateTable()">
+        <input type="number" id="exam" placeholder="Exam Score" oninput="updateTable()">
+    </div>
+
+    <!-- TABLE -->
+    <table>
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Test 1</th>
+                <th>Test 2</th>
+                <th>Exam</th>
+                <th>Total</th>
+                <th>Grade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td id="t_subject">-</td>
+                <td id="t_test1">0</td>
+                <td id="t_test2">0</td>
+                <td id="t_exam">0</td>
+                <td id="t_total">0</td>
+                <td id="t_grade">-</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<script>
+function updateTable() {
+    let subject = document.getElementById("subject").value;
+    let test1 = Number(document.getElementById("test1").value);
+    let test2 = Number(document.getElementById("test2").value);
+    let exam = Number(document.getElementById("exam").value);
+    let total = test1 + test2 + exam;
+
+    let grade = "";
+
+    if (total >= 70) grade = "A";
+    else if (total >= 60) grade = "B";
+    else if (total >= 50) grade = "C";
+    else if (total >= 45) grade = "D";
+    else if (total >= 40) grade = "E";
+    else grade = "F";
+
+    document.getElementById("t_subject").innerText = subject;
+    document.getElementById("t_test1").innerText = test1;
+    document.getElementById("t_test2").innerText = test2;
+    document.getElementById("t_exam").innerText = exam;
+    document.getElementById("t_total").innerText = total;
+    document.getElementById("t_grade").innerText = grade;
+}
+</script>
+<p id="greeting"></p>
+
+<script>
+    const hour = new Date().getHours();
+    let message = "";
+
+    if (hour >= 5 && hour < 12) {
+        message = "Good morning, student!";
+    } else if (hour >= 12 && hour < 17) {
+        message = "Good afternoon, student!";
+    } else if (hour >= 17 && hour < 20) {
+        message = "Good evening, student!";
+    } else {
+        message = "Good night, student!";
+    }
+
+    document.getElementById("greeting").innerText = message;
+</script>
+
+
+</body>
+</html> 
